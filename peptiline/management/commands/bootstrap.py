@@ -23,7 +23,7 @@ class Command(BaseCommand):
 
         # mbpdb_replica schema also needs creating on first boot -- data is
         # populated separately via `manage.py loadreplica` (see
-        # docs/SPLIT_PLAN.md section 3), this just ensures the tables exist.
+        # docs/MBPDB_REPLICA.md), this just ensures the tables exist.
         try:
             call_command("migrate", "mbpdb_replica", database="mbpdb_replica", interactive=False)
         except Exception as exc:

@@ -1,6 +1,6 @@
 """
 Read-only replica of the four MBPDB tables PeptiLine's BLAST search needs
-(see docs/SPLIT_PLAN.md section 3). Field-for-field copy of MBPDB's
+(see docs/MBPDB_REPLICA.md). Field-for-field copy of MBPDB's
 peptide.models schema for ProteinInfo/ProteinVariant/PeptideInfo/Function/
 Reference -- kept in this separate app so a Django database router can pin
 all of it to the `mbpdb_replica` DB alias, physically apart from PeptiLine's

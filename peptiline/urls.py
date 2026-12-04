@@ -8,7 +8,7 @@ urlpatterns = [
     path("check-progress/<str:task_id>/", views.check_progress, name="check_progress"),
     path("admin/", admin.site.urls),
     # PeptiLine landing page is both the site root and the historical
-    # /peptiline/ path -- see docs/SPLIT_PLAN.md section 6 (URL continuity):
+    # /peptiline/ path -- see the internal MBPDB/PeptiLine split notes (URL continuity):
     # the hosted MBPDB app redirects /peptiline/ here, so the path must keep
     # resolving even though it's also the standalone site's home page.
     path("", views.peptiline_landing, name="peptiline_landing"),

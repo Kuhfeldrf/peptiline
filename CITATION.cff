@@ -1,8 +1,20 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite both the article and the software."
-title: "PeptiLine"
+message: "If you use PeptiLine, please cite the article below and the archived software version you used."
+title: "PeptiLine: An Interactive Platform for Customizable Functional Peptidomic Visualization and Analysis"
 abstract: "Interactive platform for customizable functional peptidomic visualization and analysis."
 type: software
+version: v1.0.0
+date-released: 2026-11-25
+doi: 10.5281/zenodo.24539950
+license: MIT
+repository-code: "https://github.com/Kuhfeldrf/peptiline"
+url: "https://peptiline.nws.oregonstate.edu/"
+keywords:
+  - peptidomics
+  - mass spectrometry
+  - bioactive peptides
+  - functional annotation
+  - data visualization
 authors:
   - family-names: Kuhfeld
     given-names: Russell F.
@@ -14,24 +26,19 @@ authors:
   - family-names: Dallas
     given-names: David C.
     affiliation: "Oregon State University"
-version: 1.0.0
-date-released: 2026-11-25
-doi: 10.5281/zenodo.24539950
-license: MIT
-repository-code: "https://github.com/Kuhfeldrf/peptiline"
-url: "https://mbpdb.nws.oregonstate.edu/peptiline/"
-keywords:
-  - peptidomics
-  - bioactive peptides
-  - mass spectrometry
-  - functional annotation
-  - data visualization
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24539950
+    description: "Concept DOI (all versions, resolves to latest)"
+  - type: doi
+    value: 10.5281/zenodo.24539951
+    description: "Version DOI for v1.0.0, used in the JPR article"
 preferred-citation:
   type: article
   title: "PeptiLine: An Interactive Platform for Customizable Functional Peptidomic Visualization and Analysis"
-  doi: 10.1021/acs.jproteome.5c01102
   journal: "Journal of Proteome Research"
   year: 2026
+  doi: 10.1021/acs.jproteome.5c01102
   authors:
     - family-names: Kuhfeld
       given-names: Russell F.

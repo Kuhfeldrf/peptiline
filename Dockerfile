@@ -8,7 +8,7 @@ ENV PIP_ROOT_USER_ACTION=ignore
 # System dependencies + gosu (privilege dropping) + celery_user, mirroring
 # the MBPDB monolith's Dockerfile. ncbi-blast+ is needed here now that
 # blast_search.py queries the mbpdb_replica database directly (see
-# docs/SPLIT_PLAN.md section 3, database replication) -- no perl/PEPEX
+# docs/MBPDB_REPLICA.md) -- no perl/PEPEX
 # scripts, those stay MBPDB-only.
 RUN apt-get update && apt-get install -y \
     gosu \

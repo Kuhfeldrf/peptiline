@@ -16,5 +16,5 @@ Docker build (`.dockerignore` excludes this whole directory).
   (S1-S13 tables, S1-S6 figures, `zukaitis_2026`-style numbering). Confirmed against the live
   hosted app (2026-08-25) that production actually serves a different, current set (S1-S15
   tables, S1-S5 figures) from `static/peptide/publications/kuhfeld_2026/supplementals/` —
-  see `docs/SPLIT_PLAN.md` section 0c for how that was discovered. Kept here for reference
+  see the internal MBPDB/PeptiLine split notes for how that was discovered. Kept here for reference
   only; do not link to it from the running app.

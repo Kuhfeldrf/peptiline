@@ -4,7 +4,7 @@ straight out of a copy of MBPDB's own db.sqlite3, via SQLite's ATTACH
 DATABASE -- no Django serialization round-trip, so the replica is a
 byte-identical copy of MBPDB's data (same IDs, same values) and PeptiLine's
 BLAST search returns exactly what MBPDB's own search would for the same
-query. See docs/SPLIT_PLAN.md section 3.
+query. See docs/MBPDB_REPLICA.md.
 
 MBPDB is the sole writer; PeptiLine never modifies these tables. Every run
 wipes and reloads all five, so there's no merge/conflict logic to worry

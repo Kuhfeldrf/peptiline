@@ -6,7 +6,7 @@ django.conf import settings` works without a running server, then calls
 django.setup() to populate the app registry -- required since
 data_transformation/services/blast_search.py imports mbpdb_replica.models
 at module load, and defining a Django model class requires the app
-registry to be ready (see docs/SPLIT_PLAN.md section 3 for how this
+registry to be ready (see docs/MBPDB_REPLICA.md for how this
 requirement got introduced).
 """
 import os

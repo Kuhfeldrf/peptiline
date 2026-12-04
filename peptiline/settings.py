@@ -3,7 +3,7 @@ Django settings for the standalone PeptiLine project.
 
 Adapted from the MBPDB monolith's peptide/settings.py, trimmed to what
 PeptiLine's three modules (data_transformation, data_analysis, heatmap_viz)
-actually use (see docs/SPLIT_PLAN.md). No MBPDB models, no PEPEX/BLAST-DB
+actually use (see the internal MBPDB/PeptiLine split notes). No MBPDB models, no PEPEX/BLAST-DB
 build scripts -- MBPDB search is not available in this standalone deployment
 yet (see README "MBPDB integration").
 """
@@ -115,7 +115,7 @@ DATABASES = {
     # Replicated MBPDB reference tables (ProteinInfo/ProteinVariant/
     # PeptideInfo/Function/Reference) -- physically separate SQLite file so
     # a `loadreplica` refresh can never lock out or corrupt PeptiLine's own
-    # writes. See mbpdb_replica/ and docs/SPLIT_PLAN.md section 3.
+    # writes. See docs/MBPDB_REPLICA.md.
     "mbpdb_replica": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": os.path.join(BASE_DIR, "mbpdb_replica.sqlite3"),

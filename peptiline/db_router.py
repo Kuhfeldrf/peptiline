@@ -3,7 +3,7 @@ class MBPDBReplicaRouter:
     Pins every mbpdb_replica model to the `mbpdb_replica` DB alias, and
     everything else to `default`. Keeps the replicated MBPDB tables in a
     physically separate SQLite file from PeptiLine's own operational data
-    (sessions, admin, django_celery_progress) -- see docs/SPLIT_PLAN.md
+    (sessions, admin, django_celery_progress) -- see the internal MBPDB/PeptiLine split notes
     section 3, "replica tables should live in a separate SQLite file".
     """
 

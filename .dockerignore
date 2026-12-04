@@ -36,7 +36,7 @@ env
 #
 # mbpdb_replica.sqlite3 is NOT excluded: it is the checked-in, already-populated
 # snapshot of MBPDB's reference tables that the functional-annotation / BLAST
-# search reads (see docs/SPLIT_PLAN.md section 3). Nothing loads it at deploy
+# search reads (see docs/MBPDB_REPLICA.md). Nothing loads it at deploy
 # time -- the `COPY . /app` in the Dockerfile is the only path data reaches the
 # image. Excluding it here is what left the deployed replica empty and made
 # every database search fail with "Database search failed. Check server logs."
@@ -55,7 +55,7 @@ uploads/temp/*
 # Not needed at runtime -- README docs, source data/reference material for
 # local dev, and the test suite. examples/ (32MB of sample datasets) and
 # legacy_v1/ (notebooks + a superseded 60MB supplementals/ set) are neither
-# read by the running app -- see docs/SPLIT_PLAN.md and legacy_v1/README.md.
+# read by the running app -- see the internal MBPDB/PeptiLine split notes and legacy_v1/README.md.
 README.md
 LICENSE
 docs

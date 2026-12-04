@@ -4,7 +4,7 @@
 # a standalone PeptiLine install. NCBI BLAST+ (blastp) is a system
 # dependency, not a pip package, and is only needed for the MBPDB-search
 # code path (see README "MBPDB integration"), which this deployment does
-# not yet have (see docs/SPLIT_PLAN.md).
+# not yet have (see the internal MBPDB/PeptiLine split notes).
 Django>=4.2,<5.0
 whitenoise
 gunicorn

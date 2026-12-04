@@ -8,7 +8,7 @@ views module, in one shot. Several of those views modules pull in pandas/
 numpy/scipy transitively through `.services` at module import time, which
 adds real latency to that first request -- relevant here too since
 PeptiLine also runs with minReplicas: 0 (scale-to-zero) on Azure Container
-Apps, see docs/SPLIT_PLAN.md. Wrapping the heavy submodule in LazyModule
+Apps, see the internal MBPDB/PeptiLine split notes. Wrapping the heavy submodule in LazyModule
 defers the actual `import` until a view function first touches it, without
 changing any call site (`data_processor.load_file(...)` etc. keeps working
 unchanged).

@@ -7,7 +7,7 @@
 
 PeptiLine turns peptidomic mass spectrometry output into annotated, statistically compared, and sequence-mapped visualizations, without requiring installation, a programming environment, or a local copy of any bioactivity database.
 
-- **Live application:** https://mbpdb.nws.oregonstate.edu/peptiline/ (no account or install required)
+- **Live application:** https://peptiline.nws.oregonstate.edu/ (no account or install required; also reachable at https://mbpdb.nws.oregonstate.edu/peptiline/)
 - **Publication:** *Journal of Proteome Research* (ACS), 2026. DOI: [10.1021/acs.jproteome.5c01102](https://doi.org/10.1021/acs.jproteome.5c01102)
 - **License:** MIT
 - **Archived version:** Zenodo concept DOI [10.5281/zenodo.24539950](https://doi.org/10.5281/zenodo.24539950), which always resolves to the latest release (see [Data and reproducibility](#data-and-reproducibility))
@@ -37,13 +37,13 @@ PeptiLine turns peptidomic mass spectrometry output into annotated, statisticall
 
 PeptiLine is a Django web application with three linked dashboards: **Data Transformation**, **Data Analysis**, and **Heatmap Visualization**. A dataset prepared in Data Transformation carries directly into either visualization dashboard, so a full analysis runs as one continuous session rather than three disconnected tools. Background processing (Celery + Redis) handles longer transformations and BLAST searches without blocking the browser.
 
-The hosted deployment queries the Milk Bioactive Peptide Database (MBPDB) directly, so functional annotation works with no local database setup. The application code in this repository is independent of MBPDB's database and search backend (see [MBPDB integration](#mbpdb-integration)) and can be run standalone against a user-supplied functional annotation table.
+Functional annotation searches a read-only snapshot of the Milk Bioactive Peptide Database (MBPDB) reference tables that ships with this repository, so it works with no external database setup. Any user-supplied functional annotation table can be used instead (see [MBPDB integration](#mbpdb-integration)).
 
 ## Two ways to use PeptiLine
 
-**Hosted (recommended):** https://mbpdb.nws.oregonstate.edu/peptiline/. Full functionality including live MBPDB search, no installation.
+**Hosted (recommended):** https://peptiline.nws.oregonstate.edu/. Full functionality, no installation.
 
-**Local:** clone this repository and run the Django app yourself (see [Installation](#installation-local-development)). Everything works locally except live MBPDB search, which depends on a private database this repository does not include; upload a pre-downloaded MBPDB TSV or your own functional annotation table instead (see [MBPDB integration](#mbpdb-integration)).
+**Local:** clone this repository and run the Django app yourself (see [Installation](#installation-local-development)), or build the same Docker image the hosted service runs. All features work locally, including MBPDB annotation, which searches a snapshot of MBPDB's reference tables committed to this repository (see [MBPDB integration](#mbpdb-integration)).
 
 ## Modules
 
@@ -128,30 +128,29 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Background tasks (large transformations, exports) require a running Celery worker and Redis broker; see `docs/INSTALL.md` for the full local and Docker setup, including nginx configuration for a production-style deployment.
+`bash dev.sh` runs the same steps with development defaults. Background tasks (BLAST searches, large exports) need a running Celery worker and Redis broker, and homology annotation needs NCBI BLAST+. See [docs/INSTALL.md](docs/INSTALL.md) for the full local and Docker setup, environment variables, and running the test suite.
 
-MBPDB search will not run locally (see [MBPDB integration](#mbpdb-integration)); every other feature in all three modules is fully functional against local data.
+**Docker:** `docker build -t peptiline . && docker run -p 8000:8000 -e DJANGO_SECRET_KEY=change-me peptiline` runs the same image as the hosted service.
 
 ## MBPDB integration
 
-**MBPDB database search is not included in this repository.** MBPDB is a separate, privately maintained database; the hosted PeptiLine deployment queries it directly, but the search backend and underlying records are not part of this codebase.
+MBPDB annotation runs against `mbpdb_replica.sqlite3`, a committed, read-only snapshot of MBPDB's protein, peptide, function, and reference tables. Exact matching uses a database lookup. Homology matching uses NCBI BLAST+ (`blastp-short`) against the same snapshot. Maintainers refresh the snapshot from MBPDB with `python manage.py loadreplica <mbpdb-db.sqlite3>`. Details are in [docs/MBPDB_REPLICA.md](docs/MBPDB_REPLICA.md).
 
-**Options for local use:**
-1. Use the hosted app for MBPDB search, then download the results as TSV and upload them here for further analysis.
-2. Upload your own functional annotation table (see [Table 2](#table-2-functional-annotation-columns)).
-3. Use the bundled `examples/example_mbpdb_functional_data.csv` to try the workflow without a real search.
-
-Everything else, including data transformation, UniProt sequence retrieval, statistics, and both visualization modules, runs identically locally and on the hosted deployment.
+**Other annotation sources:**
+1. Download search results from MBPDB's own web interface as TSV and upload them.
+2. Upload your own functional annotation table (see [Table 2](#table-2-functional-annotation-columns)), for example from another bioactivity database.
+3. Use the bundled `examples/example_mbpdb_functional_data.csv` to try the workflow.
 
 ## Data and reproducibility
 
-The manuscript's case study (bitterness in aged Cheddar cheese) used PeptiLine to generate Figures 5-7 and Supplementary Figures S1-S6. The manuscript generated no new mass spectrometry data; it reanalyzes three previously deposited ProteomeXchange datasets: **PXD079655** (aged-Cheddar bitter peptides), **PXD048892** (wound fluid peptidome), and **PXD040033** (hibernating-mammal peptides). The exact application version used to generate the manuscript's figures is archived on Zenodo under the version DOI [10.5281/zenodo.24539951](https://doi.org/10.5281/zenodo.24539951); the concept DOI [10.5281/zenodo.24539950](https://doi.org/10.5281/zenodo.24539950) always resolves to the latest release.
+The manuscript's case studies (bitterness in aged Cheddar cheese, and seasonal peptide changes in hibernating mammals) used PeptiLine to generate the main-text figures and Supporting Information Figures S1-S5 and Tables S1-S15. The manuscript generated no new mass spectrometry data; it reanalyzes three previously deposited ProteomeXchange datasets: **PXD079655** (aged-Cheddar bitter peptides), **PXD048892** (wound fluid peptidome), and **PXD040033** (hibernating-mammal peptides). The exact application version used to generate the manuscript's figures is archived on Zenodo under the version DOI [10.5281/zenodo.24539951](https://doi.org/10.5281/zenodo.24539951); the concept DOI [10.5281/zenodo.24539950](https://doi.org/10.5281/zenodo.24539950) always resolves to the latest release.
 
 Supporting tables and figures (S1-S15 tables, S1-S5 figures) are served at
-[`/peptiline/supplementals/`](https://mbpdb.nws.oregonstate.edu/peptiline/supplementals/), backed by
-`static/peptide/publications/kuhfeld_2026/supplementals/` in this repository. A step-by-step
-reproduction protocol, module-by-module settings for every case-study figure, is in
-`docs/REPRODUCIBILITY.md`.
+[`/supplementals/`](https://peptiline.nws.oregonstate.edu/supplementals/), backed by
+`static/peptide/publications/kuhfeld_2026/supplementals/` in this repository. The published
+JSON decision keys (column renames, study groups, protein mapping) can be uploaded again to regenerate
+the case-study datasets without manual steps. The step-by-step protocol is in
+[docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
 ## System and dependency versions
 
@@ -164,7 +163,7 @@ reproduction protocol, module-by-module settings for every case-study figure, is
 - **Sequence search:** NCBI BLAST+ (`blastp`), required only for the MBPDB-search code path
 - **OS:** Linux, macOS, or Windows via Docker; the hosted deployment runs on Ubuntu Linux
 
-Full pinned versions in `requirements.txt`.
+Dependencies are listed in `requirements.txt`. The `Dockerfile` defines the complete runtime environment of each release.
 
 ## Project structure
 
@@ -174,25 +173,26 @@ peptiline/
 ├── data_transformation/    # Module 1: upload, mapping, annotation, export
 ├── data_analysis/          # Module 2: descriptive statistics and plots
 ├── heatmap_viz/             # Module 3: sequence-mapped heatmaps
-├── mbpdb_replica/           # Read-only copy of MBPDB's search tables (see docs/SPLIT_PLAN.md)
+├── mbpdb_replica/           # Read-only copy of MBPDB's search tables (see docs/MBPDB_REPLICA.md)
 ├── utils/                  # Shared helpers (UniProt client, static export)
 ├── templates/, static/      # Django templates and static assets
 ├── examples/                # Sample input files
 ├── tests/                  # pytest suite
-├── docs/                   # USER_GUIDE, REPRODUCIBILITY, TROUBLESHOOTING, INSTALL, SPLIT_PLAN
+├── docs/                   # USER_GUIDE, INSTALL, REPRODUCIBILITY, TROUBLESHOOTING, MBPDB_REPLICA
 ├── legacy_v1/               # Archived pre-Django notebook implementation -- see legacy_v1/README.md
 ├── Dockerfile, nginx.conf, start.sh   # Container image / deployment
 ├── manage.py, requirements.txt
-├── LICENSE
+├── LICENSE, CITATION.cff, .zenodo.json
 └── README.md                # This file
 ```
 
 ## Documentation
 
-- **Feature and workflow guide:** `docs/USER_GUIDE.md`
-- **Case-study reproduction protocol:** `docs/REPRODUCIBILITY.md`
-- **Local install and deployment:** `docs/INSTALL.md`
-- **Troubleshooting:** `docs/TROUBLESHOOTING.md` (or the summary below)
+- **Feature and workflow guide:** [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
+- **Local install and deployment:** [docs/INSTALL.md](docs/INSTALL.md)
+- **Case-study reproduction protocol:** [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md)
+- **MBPDB reference data:** [docs/MBPDB_REPLICA.md](docs/MBPDB_REPLICA.md)
+- **Troubleshooting:** [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) (or the summary below)
 
 ## Troubleshooting
 
@@ -206,7 +206,7 @@ peptiline/
 
 ## Citation
 
-If you use PeptiLine, please cite:
+If you use PeptiLine, please cite the article below. GitHub's "Cite this repository" button reads the same metadata from [CITATION.cff](CITATION.cff).
 
 Kuhfeld, R. F.; Nielsen, S. D.-H.; Dallas, D. C. PeptiLine: An Interactive Platform for
 Customizable Functional Peptidomic Visualization and Analysis. *J. Proteome Res.* **2026**,
@@ -256,7 +256,7 @@ Contributions are welcome:
 2. Create a feature branch
 3. Open a pull request describing the change
 
-For larger changes, open an issue first to discuss scope.
+For larger changes, open an issue first to discuss scope. Report bugs and request features in [GitHub Issues](https://github.com/Kuhfeldrf/peptiline/issues). Run `python -m pytest -q` before opening a pull request.
 
 ## Legacy notebook implementation
 
