@@ -5,12 +5,16 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # deploy.yml calls this workflow and deploys only if it passes.
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: tests-${{ github.ref }}
+  # github.workflow is the caller's name under workflow_call, so the copy run
+  # by deploy.yml never cancels (or is cancelled by) the standalone run.
+  group: tests-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

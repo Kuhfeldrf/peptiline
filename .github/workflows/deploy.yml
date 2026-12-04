@@ -7,7 +7,13 @@ on:
   workflow_dispatch:
 
 jobs:
+  # The deploy never starts unless the full test suite passes on this commit,
+  # for pushes and manual runs alike.
+  test:
+    uses: ./.github/workflows/tests.yml
+
   build-and-deploy:
+    needs: test
     runs-on: ubuntu-latest
 
     services:
