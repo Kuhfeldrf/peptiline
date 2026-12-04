@@ -1,0 +1,89 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "identifier": "https://doi.org/10.5281/zenodo.24539950",
+  "name": "PeptiLine",
+  "description": "Web application for functional peptidomic analysis. Transforms peptidomic mass-spectrometry output into annotated, statistically compared and sequence-mapped visualizations through three linked modules: data transformation with automatic column mapping for common search engines, descriptive and comparative statistics with significance testing, and heatmaps that map peptide density and abundance onto a protein's amino-acid sequence. Bioactivity annotation runs by exact or homology search against the Milk Bioactive Peptide Database, or against a user-supplied annotation table.",
+  "codeRepository": "https://github.com/Kuhfeldrf/peptiline",
+  "issueTracker": "https://github.com/Kuhfeldrf/peptiline/issues",
+  "license": "https://spdx.org/licenses/MIT",
+  "version": "1.0.0",
+  "softwareVersion": "1.0.0",
+  "datePublished": "2026-11-25",
+  "dateModified": "2026-12-04",
+  "developmentStatus": "active",
+  "applicationCategory": "Bioinformatics",
+  "programmingLanguage": [
+    {
+      "@type": "ComputerLanguage",
+      "name": "Python"
+    }
+  ],
+  "runtimePlatform": "Django",
+  "operatingSystem": [
+    "Linux",
+    "macOS",
+    "Windows"
+  ],
+  "keywords": [
+    "peptidomics",
+    "bioactive peptides",
+    "mass spectrometry",
+    "functional annotation",
+    "data visualization",
+    "proteomics"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Russell F.",
+      "familyName": "Kuhfeld",
+      "@id": "https://orcid.org/0000-0002-4065-9729",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Oregon State University"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Soren D-H.",
+      "familyName": "Nielsen",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Arla Foods Ingredients"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "David C.",
+      "familyName": "Dallas",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Oregon State University"
+      }
+    }
+  ],
+  "maintainer": {
+    "@type": "Person",
+    "givenName": "Russell F.",
+    "familyName": "Kuhfeld",
+    "@id": "https://orcid.org/0000-0002-4065-9729",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Oregon State University"
+    }
+  },
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "identifier": "https://doi.org/10.1021/acs.jproteome.5c01102",
+    "name": "PeptiLine: An Interactive Platform for Customizable Functional Peptidomic Visualization and Analysis",
+    "datePublished": "2026-11-04",
+    "isPartOf": {
+      "@type": "Periodical",
+      "name": "Journal of Proteome Research"
+    }
+  },
+  "relatedLink": [
+    "https://bio.tools/peptiline"
+  ]
+}
