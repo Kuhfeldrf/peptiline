@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the article and the software."
+title: "PeptiLine"
+abstract: "Interactive platform for customizable functional peptidomic visualization and analysis."
+type: software
+authors:
+  - family-names: Kuhfeld
+    given-names: Russell F.
+    orcid: "https://orcid.org/0000-0002-4065-9729"
+    affiliation: "Oregon State University"
+  - family-names: Nielsen
+    given-names: Søren D-H.
+    affiliation: "Arla Foods Ingredients"
+  - family-names: Dallas
+    given-names: David C.
+    affiliation: "Oregon State University"
+version: 1.0.0
+date-released: 2026-11-25
+doi: 10.5281/zenodo.24539950
+license: MIT
+repository-code: "https://github.com/Kuhfeldrf/peptiline"
+url: "https://mbpdb.nws.oregonstate.edu/peptiline/"
+keywords:
+  - peptidomics
+  - bioactive peptides
+  - mass spectrometry
+  - functional annotation
+  - data visualization
+preferred-citation:
+  type: article
+  title: "PeptiLine: An Interactive Platform for Customizable Functional Peptidomic Visualization and Analysis"
+  doi: 10.1021/acs.jproteome.5c01102
+  journal: "Journal of Proteome Research"
+  year: 2026
+  authors:
+    - family-names: Kuhfeld
+      given-names: Russell F.
+      orcid: "https://orcid.org/0000-0002-4065-9729"
+    - family-names: Nielsen
+      given-names: Søren D-H.
+    - family-names: Dallas
+      given-names: David C.
