@@ -211,7 +211,7 @@ If you use PeptiLine, please cite the article below. GitHub's "Cite this reposit
 
 Kuhfeld, R. F.; Nielsen, S. D.-H.; Dallas, D. C. PeptiLine: An Interactive Platform for
 Customizable Functional Peptidomic Visualization and Analysis. *J. Proteome Res.* **2026**,
-Article ASAP. <https://doi.org/10.1021/acs.jproteome.5c01102>
+*25* (12), 6973-6988. <https://doi.org/10.1021/acs.jproteome.5c01102>
 
 Article page: <https://pubs.acs.org/doi/10.1021/acs.jproteome.5c01102>
 
@@ -225,6 +225,9 @@ Kuhfeld, R. F.; Nielsen, S. D.-H.; Dallas, D. C. PeptiLine (v1.0.0). Zenodo, 202
   title   = {PeptiLine: An Interactive Platform for Customizable Functional Peptidomic Visualization and Analysis},
   journal = {Journal of Proteome Research},
   year    = {2026},
+  volume  = {25},
+  number  = {12},
+  pages   = {6973--6988},
   doi     = {10.1021/acs.jproteome.5c01102},
   url     = {https://doi.org/10.1021/acs.jproteome.5c01102}
 }

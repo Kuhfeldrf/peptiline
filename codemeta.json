@@ -81,7 +81,10 @@
     "isPartOf": {
       "@type": "Periodical",
       "name": "Journal of Proteome Research"
-    }
+    },
+    "volumeNumber": "25",
+    "issueNumber": "12",
+    "pagination": "6973-6988"
   },
   "relatedLink": [
     "https://bio.tools/peptiline"

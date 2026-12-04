@@ -38,6 +38,10 @@ preferred-citation:
   title: "PeptiLine: An Interactive Platform for Customizable Functional Peptidomic Visualization and Analysis"
   journal: "Journal of Proteome Research"
   year: 2026
+  volume: 25
+  issue: 12
+  start: 6973
+  end: 6988
   doi: 10.1021/acs.jproteome.5c01102
   authors:
     - family-names: Kuhfeld
