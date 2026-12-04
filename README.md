@@ -1,5 +1,6 @@
 # PeptiLine: An Interactive Platform for Customizable Functional Peptidomic Analysis
 
+[![Tests](https://github.com/Kuhfeldrf/peptiline/actions/workflows/tests.yml/badge.svg)](https://github.com/Kuhfeldrf/peptiline/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Django 4.2](https://img.shields.io/badge/django-4.2-092E20.svg)](https://www.djangoproject.com/)

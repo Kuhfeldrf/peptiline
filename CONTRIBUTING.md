@@ -39,9 +39,12 @@ setup is provided for a production-style deployment.
 ## Running the tests
 
 ```bash
-pip install pytest pytest-django
-pytest -q
+pip install pytest
+python -m pytest -q
 ```
+
+GitHub Actions (`.github/workflows/tests.yml`) runs the same suite, plus `manage.py check`, on every
+push to `main` and every pull request. A pull request should be green before it is reviewed.
 
 Tests live in `tests/` and use `tests/conftest.py` for fixtures. Add a test with any change that
 fixes a bug or adds behaviour. A bug fix without a test that fails before it is applied is likely

@@ -10,6 +10,7 @@ registry to be ready (see docs/MBPDB_REPLICA.md for how this
 requirement got introduced).
 """
 import os
+import tempfile
 
 os.environ.setdefault('DJANGO_SECRET_KEY', 'test-secret-key-not-for-production')
 
@@ -26,7 +27,18 @@ SPEC_TRANSLATE_LIST = [
 if not settings.configured:
     settings.configure(
         SECRET_KEY='test-secret-key-not-for-production',
-        INSTALLED_APPS=['mbpdb_replica'],
+        INSTALLED_APPS=[
+            'django.contrib.contenttypes',
+            'django.contrib.sessions',
+            'mbpdb_replica',
+        ],
+        # View-level tests (django.test.Client) need sessions and URL routing.
+        # File sessions need no sessions table and, unlike signed cookies, keep
+        # a stable key when a test edits client.session and saves it.
+        SESSION_ENGINE='django.contrib.sessions.backends.file',
+        SESSION_FILE_PATH=tempfile.mkdtemp(prefix='peptiline_test_sessions_'),
+        MIDDLEWARE=['django.contrib.sessions.middleware.SessionMiddleware'],
+        ROOT_URLCONF='tests.urls',
         DATABASES={
             'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'},
             'mbpdb_replica': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'},

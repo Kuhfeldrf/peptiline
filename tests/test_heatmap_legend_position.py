@@ -2,12 +2,12 @@
 Tests for the heatmap "Legend Position" option.
 
 'right' keeps the historical single combined legend beside the plot; 'below'
-splits each legend group into its own unit under the x-axis, the units laid
-out side by side (wrapping to further rows when they would not fit).
+splits each legend group into its own unit under the x-axis, one unit per row,
+centred. (A side-by-side packing was tried and dropped, so the app always
+packs 'below' stacked; see LEGEND_POSITIONS in heatmap_renderer.py.)
 
 Run with:
-    cd /home/kuhfeldrf/mbpdb/include/peptide
-    /home/kuhfeldrf/mbpdb/.venv/bin/python -m pytest tests/test_heatmap_legend_position.py -v
+    python -m pytest tests/test_heatmap_legend_position.py -v
 """
 import unittest
 
@@ -76,7 +76,7 @@ def _legends(fig):
 
 class TestNormalizeLegendPosition(unittest.TestCase):
     def test_below_aliases(self):
-        for value in ('below', 'Below', ' bottom ', 'under'):
+        for value in ('below', 'Below', ' bottom ', 'under', 'below-stacked', 'stacked'):
             self.assertEqual(R.normalize_legend_position(value), 'below')
 
     def test_default_and_unknown_fall_back_to_right(self):
@@ -105,7 +105,7 @@ class TestRightIsUnchanged(unittest.TestCase):
 
 
 class TestBelowSplitsIntoUnits(unittest.TestCase):
-    def test_landscape_two_units_side_by_side(self):
+    def test_landscape_two_units_stacked(self):
         fig = _interactive('Landscape', 'below')
         legends = _legends(fig)
         self.assertEqual(sorted(legends), ['legend', 'legend2'])
@@ -115,11 +115,10 @@ class TestBelowSplitsIntoUnits(unittest.TestCase):
             self.assertEqual(leg.orientation, 'h')     # items run across, not down
             self.assertLess(leg.y, 0)                  # under the x-axis
             self.assertEqual(leg.yanchor, 'top')
-        # one row → same y, drawn left to right within the figure
-        self.assertEqual(legends['legend'].y, legends['legend2'].y)
-        self.assertLess(legends['legend'].x, legends['legend2'].x)
+        # one unit per row, in draw order from the top down, each centred
+        self.assertGreater(legends['legend'].y, legends['legend2'].y)
         for leg in legends.values():
-            self.assertTrue(0 < leg.x < 1)
+            self.assertAlmostEqual(leg.x, 0.5, places=6)
             self.assertEqual(leg.xanchor, 'center')
 
     def test_portrait_adds_the_abundance_unit(self):
@@ -185,7 +184,7 @@ class TestUnitPacking(unittest.TestCase):
     def test_stacked_never_crowds_however_narrow_the_figure(self):
         plan = self._plan(3)
         for width in (1600, 1000, 700, 420):
-            positions, _h, _b, rows = R._below_legend_geometry(
+            positions, _h, _b, rows, _bbox = R._below_legend_geometry(
                 plan, True, width, top_px=30, base_height_px=500)
             self.assertEqual(rows, 3)
             # one unit per row → every unit centred, none beside another
@@ -194,10 +193,11 @@ class TestUnitPacking(unittest.TestCase):
 
     def test_rows_stack_downwards_below_the_axis(self):
         plan = self._plan(4)
-        positions, height, bottom, rows = R._below_legend_geometry(
-            plan, False, R.LEGEND_REF_WIDTH_PX, top_px=30, base_height_px=500)
+        positions, height, bottom, rows, _bbox = R._below_legend_geometry(
+            plan, True, R.LEGEND_REF_WIDTH_PX, top_px=30, base_height_px=500)
         ys = sorted({y for _x, y in positions.values()}, reverse=True)
         self.assertEqual(len(ys), rows)
+        self.assertEqual(rows, 4)                        # one unit per row
         self.assertTrue(all(y < 0 for y in ys))          # all under the x-axis
         self.assertEqual(height, 500 + R.LEGEND_ROW_PX * rows)
         self.assertEqual(bottom, R.LEGEND_BASE_BOTTOM_PX + R.LEGEND_ROW_PX * rows)
@@ -205,26 +205,27 @@ class TestUnitPacking(unittest.TestCase):
     def test_each_row_is_centred_on_the_figure(self):
         plan = self._plan(3)
         width = 1000
-        positions, _h, _b, _rows = R._below_legend_geometry(
-            plan, False, width, top_px=30, base_height_px=500)
-        for row in R._pack_legend_rows(plan, width):
+        positions, _h, _b, _rows, _bbox = R._below_legend_geometry(
+            plan, True, width, top_px=30, base_height_px=500)
+        for row in R._pack_legend_rows(plan, width, stacked=True):
             # left edge of the first unit and right edge of the last, in the
             # same paper fractions Plotly positions them with
             left = positions[row[0]['ref']][0] - row[0]['width'] / (2 * width)
             right = positions[row[-1]['ref']][0] + row[-1]['width'] / (2 * width)
             self.assertAlmostEqual((left + right) / 2, 0.5, places=6)
 
-    def test_units_never_overlap_at_the_width_they_were_packed_for(self):
+    def test_outline_encloses_every_unit(self):
         plan = self._plan(3)
-        for width in (1600, 1200, 1000, 800, 600):
-            positions, _h, _b, _rows = R._below_legend_geometry(
-                plan, False, width, top_px=30, base_height_px=500)
-            for row in R._pack_legend_rows(plan, width):
-                edges = [(positions[u['ref']][0] * width - u['width'] / 2,
-                          positions[u['ref']][0] * width + u['width'] / 2)
-                         for u in row]
-                for (_l1, r1), (l2, _r2) in zip(edges, edges[1:]):
-                    self.assertGreaterEqual(l2 - r1, 0, f'overlap at width {width}')
+        for width in (1600, 1000, 600):
+            positions, _h, _b, _rows, (x0, x1, y_top, y_bottom) = R._below_legend_geometry(
+                plan, True, width, top_px=30, base_height_px=500)
+            for unit in plan:
+                x, y = positions[unit['ref']]
+                half = unit['width'] / (2 * width)
+                self.assertLessEqual(x0, x - half)
+                self.assertGreaterEqual(x1, x + half)
+                self.assertLessEqual(y_bottom, y)
+                self.assertGreaterEqual(y_top, y)
 
 
 class TestRepackForExportWidth(unittest.TestCase):
@@ -276,9 +277,9 @@ class TestStackedFigures(unittest.TestCase):
         self.assertEqual({round(leg.x, 6) for leg in legends.values()}, {0.5})
         self.assertEqual(len({leg.y for leg in legends.values()}), 3)
 
-    def test_stacked_is_taller_than_side_by_side(self):
-        self.assertGreater(_interactive('Portrait', 'below-stacked').layout.height,
-                           _interactive('Portrait', 'below').layout.height)
+    def test_stacked_alias_matches_below(self):
+        self.assertEqual(_interactive('Portrait', 'below-stacked').layout.height,
+                         _interactive('Portrait', 'below').layout.height)
 
     def test_compact_and_landscape_accept_stacked(self):
         for fig in (_compact('below-stacked'), _interactive('Landscape', 'below-stacked')):
