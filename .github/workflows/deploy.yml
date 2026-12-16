@@ -77,3 +77,17 @@ jobs:
 
     - name: Apply health probe configuration
       run: ./deploy/apply-probes.sh
+
+    # Sessions (SQLite db.sqlite3) and per-session work dirs (/tmp/hm_*, etc.)
+    # are local to each replica, and the HTTP scale rule runs up to 3 replicas.
+    # Without affinity, an upload landing on one replica and the follow-up
+    # request (e.g. /heatmap/plot/) landing on another fails with
+    # "No session. Please upload a file first." Pin each browser to one replica.
+    - name: Enable sticky sessions
+      run: |
+        az containerapp ingress sticky-sessions set \
+          --name peptilinecontainer \
+          --resource-group COH_MBPDB_RG \
+          --affinity sticky --only-show-errors -o none
+        test "$(az containerapp show -n peptilinecontainer -g COH_MBPDB_RG \
+          --query 'properties.configuration.ingress.stickySessions.affinity' -o tsv)" = "sticky"
